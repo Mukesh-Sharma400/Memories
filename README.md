@@ -11,6 +11,7 @@ with the MERN stack.
   deleted by their author
 - Search, popular tags, and sorting by newest or most liked
 - Likes and comments
+- Accounts with an email and password, or with Google
 - A page for each person's memories, and one for the memories you like
 - Photos are made smaller before they are uploaded, and hidden details such as
   their location are left out
@@ -19,12 +20,13 @@ with the MERN stack.
 ## Built with
 
 - **Client:** React 19, Vite, React Router, TanStack Query
-- **Server:** Node.js, Express 5, MongoDB with Mongoose, JSON Web Tokens, bcrypt
+- **Server:** Node.js, Express 5, MongoDB with Mongoose, JSON Web Tokens, bcrypt,
+  Google Identity Services
 
 ## Run it locally
 
-You need Node.js 26 and a MongoDB database. The server also runs on Node.js
-20.19 or newer.
+You need Node.js 26 and a MongoDB database. The server also runs on Node.js 22
+or newer.
 
 Start the server:
 
@@ -47,6 +49,23 @@ npm run dev
 The client opens at http://localhost:3000. On a Mac, AirPlay may already use
 port 5000. In that case set another `PORT` in `server/.env`, and the same port in
 `VITE_API_URL` in `client/.env.local`.
+
+Run the server's tests with `npm test` in `server`.
+
+## Google sign-in
+
+The Google button is hidden until you set it up:
+
+1. In the [Google Cloud Console](https://console.cloud.google.com/apis/credentials),
+   create an OAuth client ID of the type "Web application".
+2. Under "Authorized JavaScript origins", add the address of the client, such as
+   `http://localhost:3000` and `http://localhost`, and the live address.
+3. Put the client ID in `GOOGLE_CLIENT_ID` for the server and in
+   `VITE_GOOGLE_CLIENT_ID` for the client. The ID is public. The client secret
+   isn't needed.
+
+The server checks each Google login against Google's keys. If the email already
+has an account with a password, that password is asked for once to connect them.
 
 ## Author
 
