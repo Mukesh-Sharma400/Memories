@@ -674,6 +674,32 @@ select {
   box-shadow: 0 6px 18px var(--shadow);
 }
 
+.google {
+  display: grid;
+  width: 100%;
+  gap: 16px;
+}
+
+/* Google draws its button in a frame, which is only see-through in light mode */
+.google-button {
+  min-height: 44px;
+  color-scheme: light;
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-soft);
+}
+
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+
 dialog {
   max-width: 420px;
   padding: 24px;
