@@ -1,26 +1,22 @@
 import jwt from "jsonwebtoken";
+import { HttpError } from "./errors.js";
 
-const secret = `${process.env.SECRET_KEY}`;
-
-const auth = async (req, res, next) => {
-  try {
-    const token = req.headers.authorization?.split(" ")[1];
-    if (!token) {
-      return res.status(401).json({ message: "Unauthorized" });
+/* Sets req.userId if the request has a valid token */
+export const readUser = (req, res, next) => {
+  const [scheme, token] = (req.headers.authorization ?? "").split(" ");
+  if (scheme === "Bearer" && token) {
+    try {
+      req.userId = jwt.verify(token, process.env.SECRET_KEY, {
+        algorithms: ["HS256"],
+      }).id;
+    } catch {
+      // An expired or false token counts as not being logged in.
     }
-    let decodedData;
-    if (token.length < 500) {
-      decodedData = jwt.verify(token, secret);
-      req.userId = decodedData?.id;
-    } else {
-      decodedData = jwt.decode(token);
-      req.userId = decodedData?.sub;
-    }
-    next();
-  } catch (error) {
-    console.log(error);
-    return res.status(500).json({ message: "Internal Server Error" });
   }
+  next();
 };
 
-export default auth;
+export const requireUser = (req, res, next) => {
+  if (!req.userId) throw new HttpError(401, "Log in to do this.");
+  next();
+};
