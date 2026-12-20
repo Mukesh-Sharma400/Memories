@@ -5,6 +5,8 @@ with the MERN stack.
 
 ![Photos of places hanging from a line](./thumbnail.webp)
 
+**Live site:** https://memories-wheat.vercel.app
+
 ## Features
 
 - Memories with a photo, story, place, date and tags, which can be edited and
