@@ -1,32 +1,33 @@
+import "dotenv/config";
 import cors from "cors";
-import dotenv from "dotenv";
 import express from "express";
 import mongoose from "mongoose";
-import bodyParser from "body-parser";
-import userRoutes from "./routes/user.js";
+import { errorHandler, notFound } from "./middleware/errors.js";
 import postRoutes from "./routes/posts.js";
+import userRoutes from "./routes/user.js";
+
+const { CONNECTION_URL, SECRET_KEY, PORT = 5000 } = process.env;
+
+if (!CONNECTION_URL || !SECRET_KEY) {
+  console.error("Set CONNECTION_URL and SECRET_KEY, see .env.example.");
+  process.exit(1);
+}
 
 const app = express();
-dotenv.config();
 
-app.use(bodyParser.json({ limit: "30mb", extended: true }));
-app.use(bodyParser.urlencoded({ limit: "30mb", extended: true }));
+// The host's proxy passes on the visitor's address, which rate limits need.
+app.set("trust proxy", 1);
 app.use(cors());
 
 app.use("/user", userRoutes);
 app.use("/posts", postRoutes);
+app.use(notFound);
+app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
-
-mongoose.set("strictQuery", true);
-mongoose
-  .connect(process.env.CONNECTION_URL, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  .then(() =>
-    app.listen(PORT, () =>
-      console.log(`Server Running on Port: http://localhost:${PORT}`)
-    )
-  )
-  .catch((error) => console.log(`${error} Did Not Connect`));
+try {
+  await mongoose.connect(CONNECTION_URL);
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+} catch (error) {
+  console.error(`Can't connect to the database: ${error.message}`);
+  process.exit(1);
+}

@@ -1,9 +1,11 @@
 import express from "express";
-import { signup, signin } from "../controllers/user.js";
+import { signin, signup } from "../controllers/user.js";
+import { loginLimit, signupLimit } from "../middleware/limits.js";
 
 const router = express.Router();
 
-router.post("/signup", signup);
-router.post("/signin", signin);
+router.use(express.json());
+router.post("/signup", signupLimit, signup);
+router.post("/signin", loginLimit, signin);
 
 export default router;

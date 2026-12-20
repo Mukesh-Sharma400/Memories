@@ -1,69 +1,53 @@
-# Memories Web App
+# Memories
 
-![Memories Web App](./thumbnail.jpg)
+A place to share photos of where you've been and the stories behind them, built
+with the MERN stack.
 
-## Description
-
-Experience the power of MERN stack in our Memories application! Harnessing MongoDB for data storage, ExpressJS for server-side development, ReactJS for dynamic user interfaces, and NodeJS for backend support. Integrated with Google OAuth for seamless login, Redux and Redux-Thunk for state management, and enhanced with React Hooks and CORS for flexibility. Delve into our rich feature set and unleash the potential of Context/RESTful API integration. Unleash your memories today!
+![Photos of places hanging from a line](./thumbnail.webp)
 
 ## Features
 
-- "Memories" is a MERN stack web application
-- Backend powered by NodeJS and ExpressJS
-- Utilizes MongoDB for data storage
-- Provides a seamless platform for creating and sharing memories
-- Integrates Google OAuth for secure user authentication
-- Uses Redux and Redux-Thunk for state management and asynchronous actions
-- Employs CORS for secure cross-domain communication
-- Implements Context and RESTful API practices for efficient data management
-- Offers a responsive design adaptable to various devices and screen sizes
-- Allows users to create, edit, and delete memories, add images and descriptions, and interact with other users
-- Aims to deliver an immersive and user-friendly platform for creating and sharing cherished memories.
+- Memories with a photo, story, place, date and tags, which can be edited and
+  deleted by their author
+- Search, popular tags, and sorting by newest or most liked
+- Likes and comments
+- A page for each person's memories, and one for the memories you like
+- Photos are made smaller before they are uploaded, and hidden details such as
+  their location are left out
+- Light and dark mode, on desktop and mobile
 
-## Technologies Used
+## Built with
 
-- [MongoDB](https://www.mongodb.com/): A NoSQL database used for persistent data storage.
-- [ExpressJS](https://expressjs.com/): A backend framework facilitating the creation of scalable and modular RESTful APIs.
-- [ReactJS](https://reactjs.org/): Forms the core of the user interface, enabling dynamic and interactive components.
-- [Node.js](https://nodejs.org/): A server-side runtime environment for efficient handling of HTTP requests, database interactions, and business logic implementation.
-- [Redux](https://redux.js.org/): A state management library employed to handle global application state and provide a predictable and centralized data flow.
-- [Redux-Thunk](https://github.com/reduxjs/redux-thunk): Middleware that enhances Redux functionality by enabling asynchronous actions for seamless integration with APIs and data fetching.
-- [Google OAuth](https://developers.google.com/identity/protocols/oauth2): Integrated for user authentication and secure login using Google accounts.
-- [CORS (Cross-Origin Resource Sharing)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS): Employed to enable secure cross-domain communication for integration with external APIs and services.
-- [Context/RESTful API](https://restfulapi.net/rest-architectural-constraints/): Practices used for efficient data management and communication between components, ensuring a scalable and maintainable codebase.
+- **Client:** React 19, Vite, React Router, TanStack Query
+- **Server:** Node.js, Express 5, MongoDB with Mongoose, JSON Web Tokens, bcrypt
 
-## Getting Started
+## Run it locally
 
-To run the Memories Web App locally, follow these steps:
+You need Node.js 26 and a MongoDB database. The server also runs on Node.js
+20.19 or newer.
 
-1. Clone the repository to your local machine:
+Start the server:
 
-   ```bash
-   git clone https://github.com/Mukesh-Sharma400/Memories.git
-   ```
+```sh
+cd server
+npm install
+cp .env.example .env   # then set CONNECTION_URL and SECRET_KEY
+npm run dev
+```
 
-2. Install all client side dependencies by navigating to the client's root directory and running the following command:
+Start the client in a second terminal:
 
-   ```bash
-   npm install
-   ```
+```sh
+cd client
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-3. Install all server side dependencies by navigating to the server's root directory and running the following command:
+The client opens at http://localhost:3000. On a Mac, AirPlay may already use
+port 5000. In that case set another `PORT` in `server/.env`, and the same port in
+`VITE_API_URL` in `client/.env.local`.
 
-   ```bash
-   npm install
-   ```
+## Author
 
-4. Create a new .env file same as .env.example and assign the following environment variables.
-
-5. Start the server side by running the following command into the server's root directory:
-
-   ```bash
-   npm start
-   ```
-
-6. Start the client side by running the following command into the client's root directory:
-
-   ```bash
-   npm start
-   ```
+[Mukesh Sharma](https://mukesh-sharma.vercel.app/)
