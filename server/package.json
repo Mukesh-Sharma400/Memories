@@ -13,7 +13,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
-    "test": "node --test \"tests/*.test.js\""
+    "test": "node --test \"tests/*.test.js\"",
+    "reset": "node data/reset.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

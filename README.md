@@ -69,6 +69,12 @@ The Google button is hidden until you set it up:
 The server checks each Google login against Google's keys. If the email already
 has an account with a password, that password is asked for once to connect them.
 
+## Start again with sample data
+
+`npm run reset` in `server` deletes every account and memory in the database in `CONNECTION_URL`, then adds four sample members and 12 memories from `server/data/sample.js`. Their pictures are in `server/data/photos` and were drawn for this project. It only shows what it would delete unless you run `npm run reset -- --yes`.
+
+The sample members get random passwords that are never shown, so nobody can log in as them.
+
 ## Author
 
 [Mukesh Sharma](https://mukesh-sharma.vercel.app/)
